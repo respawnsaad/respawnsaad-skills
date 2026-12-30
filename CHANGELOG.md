@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased
+- Added a read-only stdlib CSV schema validator, synthetic fixture, and regression tests for `track-content-experiments` (#12).
 - Added stdlib `unittest` suite in `audit-agent-skills/tests/test_auditors.py` covering pass and fail cases for all 5 auditor scripts (#13).
 
 ## v2.0.0 — 2026-12-19
