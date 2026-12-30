@@ -29,7 +29,10 @@ def classify(path: Path, rel: str) -> str:
         return "configuration"
     if "evals" in parts or "tests" in parts or name.startswith("test_"):
         return "test-or-eval"
-    if path.suffix.lower() in EXECUTABLE_SUFFIXES or os.access(path, os.X_OK):
+    # On Windows, os.access(..., os.X_OK) returns True for any existing file.
+    if path.suffix.lower() in EXECUTABLE_SUFFIXES or (
+        os.name != "nt" and os.access(path, os.X_OK)
+    ):
         return "executable"
     if path.suffix.lower() in ARCHIVE_SUFFIXES:
         return "archive"
