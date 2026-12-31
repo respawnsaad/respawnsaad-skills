@@ -54,7 +54,33 @@ Make every public page carry correct, server-rendered metadata: title, descripti
 - **Relative image path:** preview breaks off-site. Fix: absolute HTTPS `og:image`.
 
 ## Generic example
-`<title>[Service] for [Audience] | [Your Brand]</title>` with canonical `https://example.com/service/`, `og:image` `https://example.com/images/service-og-1200x630.jpg`, and Article JSON-LD only if the page is genuinely an article.
+
+Input (`good.html`):
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Field Notes Guide | Example Studio</title>
+  <meta name="description" content="Practical checklist for publishing static docs pages with clean social previews.">
+  <link rel="canonical" href="https://example.com/field-notes/">
+  <meta property="og:title" content="Field Notes Guide">
+  <meta property="og:description" content="Practical checklist for publishing static docs pages with clean social previews.">
+  <meta property="og:image" content="https://example.com/images/field-notes-og-1200x630.png">
+</head>
+</html>
+```
+
+Output (`python scripts/check_meta.py good.html`, exit `0`):
+```text
+PASS title/meta/canonical/OG present
+```
+
+When only `<title>` is present (`python scripts/check_meta.py bad.html`, exit `1`):
+```text
+FAIL missing meta description, canonical, og:title, og:description, og:image
+```
+
+Add Article JSON-LD only if the page is genuinely an article.
 
 ## Deterministic helper
 

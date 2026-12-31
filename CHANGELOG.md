@@ -1,6 +1,7 @@
 # Changelog
 ## Unreleased
 - Added stdlib `unittest` suite in `audit-agent-skills/tests/test_auditors.py` covering pass and fail cases for all 5 auditor scripts (#13).
+- Added a worked `check_meta.py` pass/fail example to `set-seo-social-cards/SKILL.md` (#2).
 
 ## v2.0.0 — 2026-12-19
 Breaking rename: all 54 skills renamed to imperative verb + searchable object (research-based naming system, no brand/-operator/-engine/-premium). Descriptions keep what + Use when + Not for. Old install names no longer resolve.
