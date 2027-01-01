@@ -1,0 +1,2 @@
+start_date,end_date,hypothesis,variable_changed,sample_size,primary_metric_before,primary_metric_after,decision,confounders
+2026-01-01,2026-01-07,"An outcome line may improve qualified messages, without changing the offer",headline,100,0,1,inconclusive - small sample,none observed

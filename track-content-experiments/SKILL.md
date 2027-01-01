@@ -51,6 +51,31 @@ Turn analytics from a scoreboard into decisions. This skill defines one primary 
 - Weekly one-page review: conversions, funnel table, top sources by qualified enquiries (not clicks), next single experiment.
 - Updated baseline after each kept change.
 
+## Experiment-log CSV schema and validator
+
+For a CSV version of the experiment table, use these exact column names (order is flexible):
+
+| Column | Value |
+|---|---|
+| `start_date`, `end_date` | Inclusive date range, ISO `YYYY-MM-DD`; end must not precede start. |
+| `hypothesis` | Non-blank hypothesis. |
+| `variable_changed` | Non-blank description of the one changed variable. |
+| `sample_size` | Non-negative whole number of observations; zero is allowed for baseline-only logging. |
+| `primary_metric_before`, `primary_metric_after` | Non-negative whole-number raw counts of the same defined conversion, not percentages or estimates. |
+| `decision` | Non-blank keep/revert/retest/inconclusive decision and reason. |
+| `confounders` | Non-blank notes, or explicitly write `none observed`. |
+
+Use UTF-8, comma separators, and CSV quoting for commas or line breaks in text. Do not include personal or secret data in shared fixtures. The [synthetic example](evals/fixtures/valid-experiment-log.csv) is illustrative, not a real result.
+
+From the repository root:
+
+```sh
+python3 track-content-experiments/scripts/validate_log.py track-content-experiments/evals/fixtures/valid-experiment-log.csv
+python3 -m unittest discover -s track-content-experiments/tests
+```
+
+Expected example output: `PASS: 1 experiment row` (exit 0). A bad header, malformed CSV, missing row or invalid field prints a line/field error (exit 1), without displaying cell contents. The validator is stdlib-only and read-only. It does not establish that a hypothesis is sound, sample sizes are sufficient, analytics values are accurate, or results are causal; keep those quality gates separate.
+
 ## Quality gates checklist
 
 - [ ] Primary conversion defined in writing; qualified vs unqualified separated.
@@ -60,6 +85,7 @@ Turn analytics from a scoreboard into decisions. This skill defines one primary 
 - [ ] Decisions recorded with reasoning, including "inconclusive".
 - [ ] No percentage quoted without the raw numbers behind it.
 - [ ] Confounders and external events noted.
+- [ ] CSV logs pass the schema validator before interpreting results.
 
 ## Failure modes & fixes
 
