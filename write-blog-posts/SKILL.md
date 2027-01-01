@@ -1,6 +1,6 @@
 ---
 name: write-blog-posts
-description: "Write long-form blog posts that are true, original, readable, and honest, with a claim sheet, information-gain test, title system, anti-slop editing, a numbered pre-publish gate, and a 100-point quality rubric. Use when writing a new post of any type: how-to, listicle, news/trends, opinion, review, case study, explainer, comparison. Not for short-form social copy, video scripts, or email copy; each has its own constraints."
+description: "Write, review, and improve long-form blog posts that are accurate, original, readable, and honest, using research, claim sheets, structured outlines, anti-slop editing, pre-publish checks, and a quality rubric. Use when creating a new post, rewriting or refreshing an existing post, reviewing a draft, evaluating a blog idea, or writing with AI assistance. Covers how-to guides, listicles, news, opinions, reviews, case studies, explainers, and comparisons. Not for short-form social copy, video scripts, email copy, or technical SEO setup."
 license: MIT
 ---
 
